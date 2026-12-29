@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TN26-27 T2 S1 தமிழ் — ஊடாடும் பாடநூல் முகப்பு</title>
+  <style>
+    :root {
+      --bg: #0c1118;
+      --panel: #151d28;
+      --panel-2: #1c2635;
+      --border: #2c3b52;
+      --text: #eef3f8;
+      --muted: #9fb0c6;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Tamil", Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    button:hover { border-color: var(--accent); }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.success { background: #15803d; border-color: #22c55e; color: #fff; }
+    button.warn { background: #b45309; border-color: #f59e0b; color: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .pill.ok { border-color: var(--accent-2); color: #86efac; }
+    .pill.warn { border-color: var(--warn); color: #fde68a; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    input, select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      min-height: 44px;
+    }
+
+    input { flex: 1; min-width: 220px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code {
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .badge-done {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid #22c55e;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .title-ta { margin: 8px 0 4px; font-size: 1.08rem; font-weight: 700; }
+    .title-en { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .file-name { font-size: 0.8rem; color: var(--muted); word-break: break-all; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal h2 { margin: 0; font-size: 1.2rem; color: var(--accent); }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.9rem; color: var(--muted); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .msg { font-size: 0.92rem; min-height: 22px; color: #fde68a; }
+    .msg.err { color: #fca5a5; }
+    .msg.ok { color: #86efac; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>TN26-27 T2 S1 தமிழ் — ஊடாடும் பாடநூல்</h1>
+      <p>ஒவ்வொரு பக்கத்தின் பயிற்சிகளும் தனித்தனி HTML • 3 முயற்சிகள் (100%) • 30 நிமிடம் • தினமும் 1 சமர்ப்பிப்பு</p>
+    </div>
+    <div class="controls">
+      <button class="warn" id="btnOpenAddGame">+ புதிய விளையாட்டு சேர்</button>
+      <button id="btnRefresh">புதுப்பி</button>
+      <button class="primary" id="btnOpenAuth">OTP உள்நுழைவு</button>
+      <button id="btnLogout" style="display:none;">வெளியேறு</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="status-bar">
+      <div class="row">
+        <span class="pill warn" id="authPill">OTP சரிபார்க்கப்படவில்லை</span>
+        <span class="pill" id="datePill">நாள்: --</span>
+        <span class="pill" id="countPill">இன்று முடித்தவை: 0</span>
+      </div>
+      <div class="row">
+        <span class="pill ok">விதி: 3 முயற்சிகள் × 100%</span>
+        <span class="pill ok">நேரம்: 30 நிமிடம்</span>
+      </div>
+    </section>
+
+    <section class="filters">
+      <input type="search" id="searchInput" placeholder="பக்க எண் (P01, P03) அல்லது தலைப்பு மூலம் தேடு..." />
+      <select id="pageFilter">
+        <option value="ALL">அனைத்துப் பக்கங்கள்</option>
+      </select>
+    </section>
+
+    <section class="grid" id="gamesGrid"></section>
+  </main>
+
+  <!-- OTP Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h2>Gmail OTP உள்நுழைவு (30 நிமிடச் செல்லுபடியாகும்)</h2>
+      <div class="field">
+        <label>மாணவர் பெயர்</label>
+        <input type="text" id="authName" placeholder="எ.கா. கவியரசன்" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>Gmail முகவரி</label>
+        <input type="email" id="authEmail" placeholder="student@gmail.com" autocomplete="off" />
+      </div>
+      <div class="row">
+        <button class="primary" id="btnSendOtp">OTP அனுப்பு</button>
+      </div>
+      <div class="field">
+        <label>6-இலக்க OTP (ஒட்டுதல் முடக்கப்பட்டுள்ளது)</label>
+        <input type="text" id="authOtp" maxlength="6" placeholder="123456" inputmode="numeric" autocomplete="off" />
+      </div>
+      <div class="row">
+        <button class="success" id="btnVerifyOtp">OTP சரிபார்</button>
+        <button id="btnCloseAuth">மூடு</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </div>
+  </div>
+
+  <!-- Add Game Modal -->
+  <div class="modal-backdrop" id="addGameModal">
+    <div class="modal">
+      <h2>புதிய HTML பயிற்சி கோப்பைச் சேர்</h2>
+      <div class="row">
+        <div class="field" style="flex:1;">
+          <label>பக்க எண் (PageNo)</label>
+          <input type="text" id="newPageNo" placeholder="P04" />
+        </div>
+        <div class="field" style="flex:1;">
+          <label>பயிற்சி (Exercise)</label>
+          <input type="text" id="newExercise" placeholder="a" />
+        </div>
+      </div>
+      <div class="field">
+        <label>கோப்புப் பெயர் (FileName)</label>
+        <input type="text" id="newFileName" placeholder="TN26-27T2S1TB_TamP04a.html" />
+      </div>
+      <div class="field">
+        <label>தலைப்பு (தமிழ்)</label>
+        <input type="text" id="newTitleTa" placeholder="பயிற்சி தலைப்பு" />
+      </div>
+      <div class="field">
+        <label>தலைப்பு (English)</label>
+        <input type="text" id="newTitleEn" placeholder="Exercise title" />
+      </div>
+      <div class="row">
+        <button class="success" id="btnSaveGame">Sheets-இல் சேமி</button>
+        <button id="btnCloseAddGame">மூடு</button>
+      </div>
+      <div class="msg" id="addGameMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwiUz6O12O59wtkGZVblZAvBt3qqwGPwvmT-5C-g78o0WOFRrEo64rxUo-Zb00JPobU/exec";
+    const SESSION_KEY = "TN26_T2_S1_TAM_SESSION";
+    const LOCAL_GAMES_KEY = "TN26_T2_S1_TAM_EXTRA_GAMES";
+
+    const DEFAULT_GAMES = [
+      { gameId: "P01a", fileName: "TN26-27T2S1TB_TamP01a.html", pageNo: "P01", exercise: "a", titleTamil: "பாடல்: குவாக்... குவாக்... (கேட்டல் & புரிதல்)", titleEnglish: "Song: Quack... Quack..." },
+      { gameId: "P03a", fileName: "TN26-27T2S1TB_TamP03a.html", pageNo: "P03", exercise: "a", titleTamil: "வண்ணமிடலாம்: உயிர் எழுத்துகள் (அ - ஔ)", titleEnglish: "Vowel Picture Match" },
+      { gameId: "P03b", fileName: "TN26-27T2S1TB_TamP03b.html", pageNo: "P03", exercise: "b", titleTamil: "வரிசைப்படுத்தி எழுதலாம் (அ - ஔ)", titleEnglish: "Order the Vowels" }
+    ];
+
+    let allGames = [...DEFAULT_GAMES];
+    let submittedTodaySet = new Set();
+
+    // Disable paste on OTP & email inputs to encourage manual typing
+    ["authEmail", "authOtp"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("paste", e => e.preventDefault());
+      el.addEventListener("drop", e => e.preventDefault());
+    });
+
+    function getSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const s = JSON.parse(raw);
+        if (Date.now() > s.expiresAt) {
+          localStorage.removeItem(SESSION_KEY);
+          return null;
+        }
+        return s;
+      } catch {
+        return null;
+      }
+    }
+
+    function updateSessionUI() {
+      const session = getSession();
+      const pill = document.getElementById("authPill");
+      const btnAuth = document.getElementById("btnOpenAuth");
+      const btnLogout = document.getElementById("btnLogout");
+      if (session) {
+        pill.textContent = `${session.studentName} (${session.email})`;
+        pill.className = "pill ok";
+        btnAuth.style.display = "none";
+        btnLogout.style.display = "inline-flex";
+      } else {
+        pill.textContent = "OTP சரிபார்க்கப்படவில்லை";
+        pill.className = "pill warn";
+        btnAuth.style.display = "inline-flex";
+        btnLogout.style.display = "none";
+      }
+      document.getElementById("countPill").textContent = `இன்று முடித்தவை: ${submittedTodaySet.size}`;
+    }
+
+    async function loadGames() {
+      const extra = JSON.parse(localStorage.getItem(LOCAL_GAMES_KEY) || "[]");
+      let remoteGames = [];
+      try {
+        const res = await fetch(`${GAS_URL}?action=listGames`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.games)) {
+          remoteGames = data.games;
+        }
+      } catch (err) {
+        console.warn("Using default/local games fallback:", err);
+      }
+
+      const map = new Map();
+      [...DEFAULT_GAMES, ...extra, ...remoteGames].forEach(g => {
+        if (g && g.gameId) map.set(g.gameId, g);
+      });
+      allGames = Array.from(map.values());
+      populatePageFilter();
+      await refreshUserProgress();
+      renderGames();
+    }
+
+    async function refreshUserProgress() {
+      const session = getSession();
+      submittedTodaySet = new Set();
+      if (!session) {
+        updateSessionUI();
+        return;
+      }
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "getUserProgress", email: session.email })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById("datePill").textContent = `நாள்: ${data.dateIST}`;
+          (data.submittedToday || []).forEach(id => submittedTodaySet.add(id));
+        }
+      } catch (err) {
+        console.warn("Progress check failed:", err);
+      }
+      updateSessionUI();
+    }
+
+    function populatePageFilter() {
+      const select = document.getElementById("pageFilter");
+      const current = select.value;
+      const pages = Array.from(new Set(allGames.map(g => g.pageNo).filter(Boolean))).sort();
+      select.innerHTML = `<option value="ALL">அனைத்துப் பக்கங்கள்</option>` +
+        pages.map(p => `<option value="${p}">${p}</option>`).join("");
+      if (pages.includes(current)) select.value = current;
+    }
+
+    function renderGames() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const pageVal = document.getElementById("pageFilter").value;
+      const grid = document.getElementById("gamesGrid");
+      const session = getSession();
+
+      const filtered = allGames.filter(g => {
+        const matchPage = pageVal === "ALL" || g.pageNo === pageVal;
+        const text = `${g.gameId} ${g.fileName} ${g.titleTamil} ${g.titleEnglish}`.toLowerCase();
+        return matchPage && (!q || text.includes(q));
+      });
+
+      grid.innerHTML = filtered.map(g => {
+        const doneToday = submittedTodaySet.has(g.gameId);
+        const targetUrl = `${g.fileName}?gameId=${encodeURIComponent(g.gameId)}`;
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="code">${g.gameId}</span>
+                ${doneToday ? `<span class="badge-done">இன்று முடிந்தது ✓</span>` : ``}
+              </div>
+              <h3 class="title-ta">${g.titleTamil || g.gameId}</h3>
+              <p class="title-en">${g.titleEnglish || ""}</p>
+              <div class="file-name">${g.fileName}</div>
+            </div>
+            <div class="row">
+              ${
+                !session
+                  ? `<button class="primary" style="width:100%;" onclick="openAuth()">OTP உள்நுழைந்து தொடங்கு</button>`
+                  : doneToday
+                    ? `<button disabled style="width:100%;">நாளை மீண்டும் முயற்சிக்கவும்</button>`
+                    : `<a href="${targetUrl}" style="width:100%;text-decoration:none;"><button class="success" style="width:100%;">விளையாடு (3×100%)</button></a>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openAuth() {
+      document.getElementById("authMsg").textContent = "";
+      document.getElementById("authModal").classList.add("show");
+    }
+
+    document.getElementById("btnOpenAuth").addEventListener("click", openAuth);
+    document.getElementById("btnCloseAuth").addEventListener("click", () => {
+      document.getElementById("authModal").classList.remove("show");
+    });
+
+    document.getElementById("btnSendOtp").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const studentName = document.getElementById("authName").value.trim();
+      const msg = document.getElementById("authMsg");
+      msg.className = "msg";
+      msg.textContent = "OTP அனுப்பப்படுகிறது...";
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "sendOtp", email, studentName })
+        });
+        const data = await res.json();
+        msg.className = data.ok ? "msg ok" : "msg err";
+        msg.textContent = data.ok ? data.message : data.error;
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = "பிழை: " + err;
+      }
+    });
+
+    document.getElementById("btnVerifyOtp").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const otp = document.getElementById("authOtp").value.trim();
+      const studentName = document.getElementById("authName").value.trim() || "Student";
+      const msg = document.getElementById("authMsg");
+      msg.className = "msg";
+      msg.textContent = "சரிபார்க்கப்படுகிறது...";
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "verifyOtp", email, otp, studentName })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          msg.className = "msg err";
+          msg.textContent = data.error;
+          return;
+        }
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          email: data.email,
+          studentName: data.studentName,
+          expiresAt: Date.now() + 30 * 60 * 1000
+        }));
+        document.getElementById("authModal").classList.remove("show");
+        await refreshUserProgress();
+        renderGames();
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = "பிழை: " + err;
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      submittedTodaySet = new Set();
+      updateSessionUI();
+      renderGames();
+    });
+
+    document.getElementById("btnOpenAddGame").addEventListener("click", () => {
+      document.getElementById("addGameMsg").textContent = "";
+      document.getElementById("addGameModal").classList.add("show");
+    });
+
+    document.getElementById("btnCloseAddGame").addEventListener("click", () => {
+      document.getElementById("addGameModal").classList.remove("show");
+    });
+
+    document.getElementById("btnSaveGame").addEventListener("click", async () => {
+      const pageNo = document.getElementById("newPageNo").value.trim();
+      const exercise = document.getElementById("newExercise").value.trim() || "a";
+      const fileName = document.getElementById("newFileName").value.trim();
+      const titleTamil = document.getElementById("newTitleTa").value.trim();
+      const titleEnglish = document.getElementById("newTitleEn").value.trim();
+      const gameId = `${pageNo}${exercise}`;
+      const msg = document.getElementById("addGameMsg");
+
+      if (!pageNo || !fileName) {
+        msg.className = "msg err";
+        msg.textContent = "பக்க எண் மற்றும் கோப்புப் பெயர் அவசியம்.";
+        return;
+      }
+
+      const newGame = { gameId, fileName, pageNo, exercise, titleTamil, titleEnglish };
+      const extra = JSON.parse(localStorage.getItem(LOCAL_GAMES_KEY) || "[]");
+      extra.push(newGame);
+      localStorage.setItem(LOCAL_GAMES_KEY, JSON.stringify(extra));
+
+      try {
+        await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "addGame", ...newGame })
+        });
+      } catch (err) {
+        console.warn("Saved locally; Sheets sync warning:", err);
+      }
+
+      msg.className = "msg ok";
+      msg.textContent = `${gameId} சேர்க்கப்பட்டது!`;
+      await loadGames();
+      setTimeout(() => document.getElementById("addGameModal").classList.remove("show"), 700);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderGames);
+    document.getElementById("pageFilter").addEventListener("change", renderGames);
+    document.getElementById("btnRefresh").addEventListener("click", loadGames);
+
+    updateSessionUI();
+    loadGames();
+  </script>
+</body>
+</html>

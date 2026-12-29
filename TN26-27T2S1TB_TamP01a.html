@@ -106,14 +106,14 @@
       background: var(--panel);
       border: 2px solid var(--border);
       font-size: 1.02rem;
-      min-height: 112px;
+      min-height: 128px;
     }
-    .opt svg { width: 54px; height: 54px; }
+    .opt svg { width: 72px; height: 72px; }
     .opt.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
     .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.16); }
     .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.16); }
     .trials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .msg { margin-top: 12px; font-weight: 600; font-size: 0.98rem; }
+    .msg { margin-top: 12px; font-weight: 600; font-size: 0.98rem; min-height: 24px; }
     .msg.ok { color: #86efac; }
     .msg.err { color: #fca5a5; }
     .note { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
@@ -135,7 +135,7 @@
   <main class="wrap">
     <section class="card">
       <h2 style="margin:0 0 6px;color:var(--accent);">அலகு 1 — 1. ஐ... மகிழ்ச்சி! (பக்கம் 1)</h2>
-      <p style="margin:0;color:var(--muted);">படங்களையும் ஒலிகளையும் கேட்டு, 3 முயற்சிகளிலும் 100% மதிப்பெண் பெற்று சமர்ப்பிக்கவும்.</p>
+      <p style="margin:0;color:var(--muted);">ஒவ்வொரு முயற்சியிலும் 100% மதிப்பெண் பெற்றால் மட்டுமே அடுத்த முயற்சிக்குச் செல்ல முடியும். 3 முயற்சிகளும் 100% ஆனதும் சமர்ப்பிக்கவும்.</p>
 
       <div class="media-row">
         <a class="btn primary" id="videoLink" href="https://manarkeni.tnschools.gov.in/manarkeni/JZ7FD" target="_blank" rel="noopener noreferrer">🎬 காணொலி (Manarkeni)</a>
@@ -182,71 +182,129 @@
     const SESSION_KEY = "TN26_T2_S1_TAM_SESSION";
     const TIME_LIMIT_SEC = 30 * 60;
 
+    // Upgraded cute cartoon SVGs for Duck & Puppy
     const ICONS = {
-      duck: `<svg viewBox="0 0 64 64"><circle cx="34" cy="38" r="16" fill="#facc15"/><circle cx="44" cy="22" r="10" fill="#fde047"/><polygon points="53,22 63,25 53,29" fill="#f97316"/><circle cx="47" cy="19" r="2" fill="#0f172a"/></svg>`,
-      dog: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="18" ry="14" fill="#d97706"/><ellipse cx="18" cy="26" rx="6" ry="11" fill="#92400e"/><ellipse cx="46" cy="26" rx="6" ry="11" fill="#92400e"/><circle cx="26" cy="32" r="2.2" fill="#0f172a"/><circle cx="38" cy="32" r="2.2" fill="#0f172a"/><ellipse cx="32" cy="40" rx="5" ry="3.5" fill="#451a03"/></svg>`,
-      frog: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="38" rx="20" ry="14" fill="#22c55e"/><circle cx="22" cy="21" r="7" fill="#4ade80"/><circle cx="42" cy="21" r="7" fill="#4ade80"/><circle cx="22" cy="21" r="3" fill="#0f172a"/><circle cx="42" cy="21" r="3" fill="#0f172a"/></svg>`,
-      fish: `<svg viewBox="0 0 64 64"><ellipse cx="30" cy="32" rx="18" ry="11" fill="#38bdf8"/><polygon points="48,32 61,22 61,42" fill="#0284c7"/><circle cx="20" cy="30" r="2.5" fill="#0f172a"/></svg>`
+      duck: `<svg viewBox="0 0 80 80" aria-label="வாத்து">
+        <ellipse cx="40" cy="67" rx="26" ry="7" fill="#38bdf8" opacity="0.35"/>
+        <ellipse cx="36" cy="50" rx="20" ry="14" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+        <path d="M22 44 Q14 38 18 32 Q24 38 28 43 Z" fill="#eab308"/>
+        <ellipse cx="34" cy="51" rx="10" ry="6" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+        <circle cx="48" cy="29" r="13" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+        <path d="M59 27 Q72 28 70 33 Q65 37 57 33 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+        <circle cx="52" cy="25" r="3" fill="#0f172a"/>
+        <circle cx="53" cy="24" r="1" fill="#ffffff"/>
+        <circle cx="46" cy="31" r="2.6" fill="#fb7185" opacity="0.55"/>
+        <path d="M46 16 Q49 11 53 15" fill="none" stroke="#ca8a04" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      dog: `<svg viewBox="0 0 80 80" aria-label="நாய்க்குட்டி">
+        <ellipse cx="40" cy="68" rx="24" ry="6" fill="#0f172a" opacity="0.35"/>
+        <ellipse cx="40" cy="52" rx="17" ry="14" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+        <ellipse cx="40" cy="55" rx="9" ry="8" fill="#fef3c7"/>
+        <path d="M23 28 Q10 22 14 42 Q19 46 25 36 Z" fill="#92400e"/>
+        <path d="M57 28 Q70 22 66 42 Q61 46 55 36 Z" fill="#92400e"/>
+        <circle cx="40" cy="30" r="17" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+        <ellipse cx="40" cy="35" rx="10" ry="7.5" fill="#fef3c7"/>
+        <circle cx="32" cy="26" r="3.4" fill="#0f172a"/>
+        <circle cx="33" cy="24.8" r="1.1" fill="#ffffff"/>
+        <circle cx="48" cy="26" r="3.4" fill="#0f172a"/>
+        <circle cx="49" cy="24.8" r="1.1" fill="#ffffff"/>
+        <ellipse cx="40" cy="33" rx="4.5" ry="3" fill="#451a03"/>
+        <path d="M35 39 Q40 43 45 39" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+        <path d="M38 41 Q40 47 42 41 Z" fill="#fb7185"/>
+        <rect x="28" y="45" width="24" height="5" rx="2.5" fill="#ef4444"/>
+        <circle cx="40" cy="50" r="2.8" fill="#facc15"/>
+      </svg>`,
+      frog: `<svg viewBox="0 0 80 80" aria-label="தவளை">
+        <ellipse cx="40" cy="48" rx="24" ry="17" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+        <circle cx="28" cy="28" r="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+        <circle cx="52" cy="28" r="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+        <circle cx="28" cy="28" r="3.5" fill="#0f172a"/>
+        <circle cx="52" cy="28" r="3.5" fill="#0f172a"/>
+        <circle cx="29" cy="26.5" r="1.2" fill="#fff"/>
+        <circle cx="53" cy="26.5" r="1.2" fill="#fff"/>
+        <path d="M27 50 Q40 59 53 50" fill="none" stroke="#14532d" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+      fish: `<svg viewBox="0 0 80 80" aria-label="மீன்">
+        <ellipse cx="36" cy="40" rx="21" ry="13" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+        <polygon points="55,40 72,27 72,53" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/>
+        <circle cx="25" cy="37" r="3.2" fill="#0f172a"/>
+        <circle cx="26" cy="36" r="1" fill="#fff"/>
+      </svg>`
     };
 
-    const QUESTIONS = [
+    const BASE_QUESTIONS = [
       {
         id: "q1",
-        q: "1. குளத்தில் நீந்தும் வாத்து எது?",
+        q: "குளத்தில் நீந்தும் வாத்து எது?",
         sound: "quack",
         opts: [
-          { label: "வாத்து", icon: "duck" },
-          { label: "நாய்க்குட்டி", icon: "dog" },
-          { label: "தவளை", icon: "frog" },
-          { label: "மீன்", icon: "fish" }
-        ],
-        ans: 0
+          { label: "வாத்து", icon: "duck", correct: true },
+          { label: "நாய்க்குட்டி", icon: "dog", correct: false },
+          { label: "தவளை", icon: "frog", correct: false },
+          { label: "மீன்", icon: "fish", correct: false }
+        ]
       },
       {
         id: "q2",
-        q: "2. 'லொள்... லொள்...' ஒலி எழுப்பும் குட்டி எது?",
+        q: "'லொள்... லொள்...' ஒலி எழுப்பும் குட்டி எது?",
         sound: "bark",
         opts: [
-          { label: "தவளை", icon: "frog" },
-          { label: "நாய்க்குட்டி", icon: "dog" },
-          { label: "வாத்து", icon: "duck" },
-          { label: "மீன்", icon: "fish" }
-        ],
-        ans: 1
+          { label: "நாய்க்குட்டி", icon: "dog", correct: true },
+          { label: "தவளை", icon: "frog", correct: false },
+          { label: "வாத்து", icon: "duck", correct: false },
+          { label: "மீன்", icon: "fish", correct: false }
+        ]
       },
       {
         id: "q3",
-        q: "3. 'க்ர்ரக்... க்ர்ரக்...' எனத் தாளம் போடுவது எது?",
+        q: "'க்ர்ரக்... க்ர்ரக்...' எனத் தாளம் போடுவது எது?",
         sound: "croak",
         opts: [
-          { label: "நாய்க்குட்டி", icon: "dog" },
-          { label: "மீன்", icon: "fish" },
-          { label: "தவளை", icon: "frog" },
-          { label: "வாத்து", icon: "duck" }
-        ],
-        ans: 2
+          { label: "தவளை", icon: "frog", correct: true },
+          { label: "நாய்க்குட்டி", icon: "dog", correct: false },
+          { label: "மீன்", icon: "fish", correct: false },
+          { label: "வாத்து", icon: "duck", correct: false }
+        ]
       },
       {
         id: "q4",
-        q: "4. குளத்தில் நீந்தும்போது கேட்கும் நீர் ஒலி எது?",
+        q: "குளத்தில் நீந்தும்போது கேட்கும் நீர் ஒலி எது?",
         sound: "splash",
         opts: [
-          { label: "தண்ணீர் சலசலப்பு", icon: "fish" },
-          { label: "வாத்து", icon: "duck" },
-          { label: "நாய்க்குட்டி", icon: "dog" },
-          { label: "தவளை", icon: "frog" }
-        ],
-        ans: 0
+          { label: "தண்ணீர் சலசலப்பு", icon: "fish", correct: true },
+          { label: "வாத்து", icon: "duck", correct: false },
+          { label: "நாய்க்குட்டி", icon: "dog", correct: false },
+          { label: "தவளை", icon: "frog", correct: false }
+        ]
       }
     ];
 
+    let currentQuestions = [];
     let session = null;
     let remainingSec = TIME_LIMIT_SEC;
     let elapsedSec = 0;
-    let trialScores = [];
+    let trialScores = []; // Stores 100 for each passed trial
     let selected = {};
     let timerId = null;
     let submitted = false;
+    let isTransitioning = false;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildFreshTrialQuestions() {
+      selected = {};
+      currentQuestions = shuffle(BASE_QUESTIONS).map(q => ({
+        ...q,
+        opts: shuffle(q.opts)
+      }));
+    }
 
     function playSoundEffect(type) {
       try {
@@ -306,10 +364,10 @@
 
     function renderQuestions() {
       const area = document.getElementById("quizArea");
-      area.innerHTML = QUESTIONS.map((item, idx) => `
+      area.innerHTML = currentQuestions.map((item, idx) => `
         <div class="q-block" id="block_${idx}">
           <div class="q-head">
-            <p class="q-title">${item.q}</p>
+            <p class="q-title">${idx + 1}. ${item.q}</p>
             <button type="button" onclick="playSoundEffect('${item.sound}')">🔉 ஒலி கேள்</button>
           </div>
           <div class="opts">
@@ -325,10 +383,11 @@
     }
 
     function pickOpt(qIdx, oIdx) {
-      if (submitted) return;
+      if (submitted || isTransitioning) return;
       selected[qIdx] = oIdx;
-      playSoundEffect(QUESTIONS[qIdx].opts[oIdx].icon === "duck" ? "quack" : QUESTIONS[qIdx].opts[oIdx].icon === "dog" ? "bark" : QUESTIONS[qIdx].opts[oIdx].icon === "frog" ? "croak" : "splash");
-      QUESTIONS[qIdx].opts.forEach((_, i) => {
+      const icon = currentQuestions[qIdx].opts[oIdx].icon;
+      playSoundEffect(icon === "duck" ? "quack" : icon === "dog" ? "bark" : icon === "frog" ? "croak" : "splash");
+      currentQuestions[qIdx].opts.forEach((_, i) => {
         const el = document.getElementById(`opt_${qIdx}_${i}`);
         el.classList.remove("selected", "correct", "wrong");
         if (i === oIdx) el.classList.add("selected");
@@ -340,24 +399,28 @@
         const pill = document.getElementById(`t${i + 1}Pill`);
         if (trialScores[i] !== undefined) {
           pill.textContent = `முயற்சி ${i + 1}: ${trialScores[i]}%`;
-          pill.className = trialScores[i] === 100 ? "pill ok" : "pill timer";
+          pill.className = "pill ok";
+        } else {
+          pill.textContent = `முயற்சி ${i + 1}: --`;
+          pill.className = "pill";
         }
       });
       const ready = trialScores.length >= 3 && trialScores.slice(0, 3).every(s => s === 100);
       document.getElementById("btnSubmitFinal").disabled = !ready || submitted;
+      document.getElementById("btnCheckTrial").disabled = ready || submitted || isTransitioning;
     }
 
     function checkTrial() {
-      if (submitted || trialScores.length >= 3) return;
+      if (submitted || isTransitioning || trialScores.length >= 3) return;
       let correctCount = 0;
       let hasWrong = false;
 
-      QUESTIONS.forEach((item, idx) => {
+      currentQuestions.forEach((item, idx) => {
         const chosen = selected[idx];
         item.opts.forEach((_, oIdx) => {
           document.getElementById(`opt_${idx}_${oIdx}`).classList.remove("correct", "wrong");
         });
-        if (chosen === item.ans) {
+        if (chosen !== undefined && item.opts[chosen] && item.opts[chosen].correct) {
           correctCount++;
           document.getElementById(`opt_${idx}_${chosen}`).classList.add("correct");
         } else {
@@ -368,27 +431,35 @@
         }
       });
 
-      const score = Math.round((correctCount / QUESTIONS.length) * 100);
-      trialScores.push(score);
+      const score = Math.round((correctCount / currentQuestions.length) * 100);
+      const msg = document.getElementById("statusMsg");
+
+      if (score !== 100 || hasWrong) {
+        playSoundEffect("wrong");
+        msg.className = "msg err";
+        msg.textContent = `தற்போதைய மதிப்பெண்: ${score}%. இந்த முயற்சியைக் கடக்க 100% அவசியம். தவறான விடைகளைச் சரிசெய்து மீண்டும் சரிபார்க்கவும்.`;
+        return;
+      }
+
+      // Passed this trial with 100%!
+      trialScores.push(100);
       updateTrialPills();
 
-      const msg = document.getElementById("statusMsg");
-      if (hasWrong) playSoundEffect("wrong");
-
-      if (score === 100 && trialScores.length < 3) {
+      if (trialScores.length < 3) {
+        isTransitioning = true;
+        updateTrialPills();
         msg.className = "msg ok";
-        msg.textContent = `முயற்சி ${trialScores.length}: 100%! அடுத்த முயற்சிக்காக விடைகளை மீண்டும் தேர்ந்தெடுக்கவும்.`;
-        selected = {};
-      } else if (score === 100 && trialScores.length >= 3 && trialScores.slice(0, 3).every(s => s === 100)) {
+        msg.textContent = `முயற்சி ${trialScores.length}: 100%! அடுத்த முயற்சிக்காக கேள்விகள் மற்றும் விடைகள் மீட்டமைக்கப்படுகின்றன...`;
+        setTimeout(() => {
+          buildFreshTrialQuestions();
+          renderQuestions();
+          isTransitioning = false;
+          updateTrialPills();
+          msg.textContent = `முயற்சி ${trialScores.length + 1} தொடங்கியது!`;
+        }, 1200);
+      } else {
         msg.className = "msg ok";
         msg.textContent = "அருமை! 3 முயற்சிகளிலும் 100% பெற்றுவிட்டீர்கள். இப்போது 'இறுதிச் சமர்ப்பிப்பு' அழுத்தவும்.";
-      } else if (trialScores.length >= 3) {
-        msg.className = "msg err";
-        msg.textContent = "3 முயற்சிகளிலும் 100% கிடைக்கவில்லை. பக்கம் மீண்டும் ஏற்றப்படுகிறது...";
-        setTimeout(() => location.reload(), 1800);
-      } else {
-        msg.className = "msg err";
-        msg.textContent = `முயற்சி ${trialScores.length}: ${score}%. 100% அவசியம்; மீண்டும் முயற்சிக்கவும்.`;
       }
     }
 
@@ -412,7 +483,7 @@
             fileName: FILE_NAME,
             trialScores: trialScores.slice(0, 3),
             totalTimeSec: elapsedSec,
-            details: { selected, videoUrl: VIDEO_URL }
+            details: { videoUrl: VIDEO_URL }
           })
         });
         const data = await res.json();
@@ -462,6 +533,9 @@
       }
       document.getElementById("userPill").textContent = `மாணவர்: ${session.studentName}`;
 
+      buildFreshTrialQuestions();
+      renderQuestions();
+
       try {
         const res = await fetch(`${GAS_URL}?action=checkStatus&email=${encodeURIComponent(session.email)}&gameId=${encodeURIComponent(GAME_ID)}`);
         const data = await res.json();
@@ -470,12 +544,9 @@
           const msg = document.getElementById("statusMsg");
           msg.className = "msg err";
           msg.textContent = "இன்றைய சமர்ப்பிப்பு வரம்பு முடிந்தது (1/நாள்). நாளை மீண்டும் முயற்சிக்கவும்.";
-          renderQuestions();
           return;
         }
       } catch {}
-
-      renderQuestions();
 
       timerId = setInterval(() => {
         remainingSec--;

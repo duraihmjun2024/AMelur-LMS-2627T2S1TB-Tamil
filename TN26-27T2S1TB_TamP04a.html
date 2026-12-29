@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TN26-27T2S1TB_TamP04a — உரிய எழுத்தை நிரப்பலாம்</title>
+  <style>
+    :root {
+      --bg: #0c1118;
+      --panel: #151d28;
+      --panel-2: #1c2635;
+      --border: #2c3b52;
+      --text: #eef3f8;
+      --muted: #9fb0c6;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Tamil", Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .hud { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .pill.timer { border-color: var(--warn); color: #fde68a; }
+    .pill.ok { border-color: var(--ok); color: #86efac; }
+    button, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    button:hover, a.btn:hover { border-color: var(--accent); }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.success { background: #15803d; border-color: #22c55e; color: #fff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .item {
+      background: var(--panel-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item.correct { border-color: var(--ok); }
+    .item.wrong { border-color: var(--bad); }
+    .item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .art-frame {
+      width: 84px;
+      height: 74px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px;
+    }
+    .art-frame img, .art-frame svg { width: 100%; height: 100%; object-fit: contain; }
+    .word-box { font-size: 1.45rem; font-weight: 800; color: var(--accent); text-align: center; }
+    .blank {
+      display: inline-block;
+      min-width: 54px;
+      padding: 0 8px;
+      border-bottom: 3px solid var(--warn);
+      color: #fde68a;
+    }
+    .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .choice {
+      min-height: 48px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+    }
+    .choice.picked { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); }
+    .trials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .msg { margin-top: 12px; font-weight: 600; font-size: 0.98rem; min-height: 24px; }
+    .msg.ok { color: #86efac; }
+    .msg.err { color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="hud">
+      <a class="btn" href="index.html">← முகப்பு</a>
+      <span class="pill ok">TN26-27T2S1TB_TamP04a</span>
+      <span class="pill timer" id="timerPill">நேரம்: 30:00</span>
+      <span class="pill" id="userPill">மாணவர்: --</span>
+    </div>
+    <div class="hud">
+      <button id="btnSpeakGuide">🔊 வழிகாட்டியைக் கேள்</button>
+      <button id="btnFullscreen">[ ] முழுத்திரை</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2 style="margin:0 0 6px;color:var(--accent);">பக்கம் 4 — பயிற்சி (a): உரிய எழுத்தை நிரப்பலாம்</h2>
+      <p style="margin:0;color:var(--muted);">ஒவ்வொரு படத்திற்கும் உரிய எழுத்தைத் தேர்ந்தெடுக்கவும். ஒவ்வொரு முயற்சியிலும் 100% பெற்றால் மட்டுமே அடுத்த முயற்சிக்குச் செல்லும்.</p>
+      <div class="trials">
+        <span class="pill" id="t1Pill">முயற்சி 1: --</span>
+        <span class="pill" id="t2Pill">முயற்சி 2: --</span>
+        <span class="pill" id="t3Pill">முயற்சி 3: --</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="grid" id="itemsGrid"></div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <button class="primary" id="btnCheckTrial">முயற்சியைச் சரிபார்</button>
+        <button class="success" id="btnSubmitFinal" disabled>இறுதிச் சமர்ப்பிப்பு (Sheets)</button>
+      </div>
+      <div class="msg" id="statusMsg"></div>
+    </section>
+  </main>
+
+  <script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwiUz6O12O59wtkGZVblZAvBt3qqwGPwvmT-5C-g78o0WOFRrEo64rxUo-Zb00JPobU/exec";
+    const GAME_ID = "P04a";
+    const FILE_NAME = "TN26-27T2S1TB_TamP04a.html";
+    const SESSION_KEY = "TN26_T2_S1_TAM_SESSION";
+    const TIME_LIMIT_SEC = 30 * 60;
+
+    const PHOTO_MAP = {
+      fish: "",
+      crab: "",
+      ant: "",
+      stone: "",
+      shirt: "",
+      coconut: ""
+    };
+
+    const LINE_ART = {
+      fish: `<svg viewBox="0 0 96 84" aria-label="மீன்">
+        <ellipse cx="42" cy="42" rx="26" ry="15" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+        <polygon points="66,42 86,27 86,57" fill="#0284c7" stroke="#1e293b" stroke-width="2.4"/>
+        <circle cx="28" cy="39" r="3.6" fill="#0f172a"/>
+        <circle cx="29.2" cy="37.8" r="1.2" fill="#fff"/>
+      </svg>`,
+      crab: `<svg viewBox="0 0 96 84" aria-label="நண்டு">
+        <ellipse cx="48" cy="48" rx="24" ry="15" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/>
+        <path d="M26 42 L10 26 M70 42 L86 26 M24 54 L10 66 M72 54 L86 66" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="39" cy="44" r="3" fill="#0f172a"/>
+        <circle cx="57" cy="44" r="3" fill="#0f172a"/>
+      </svg>`,
+      ant: `<svg viewBox="0 0 96 84" aria-label="எறும்பு">
+        <circle cx="28" cy="50" r="11" fill="#92400e" stroke="#1e293b" stroke-width="2.4"/>
+        <circle cx="48" cy="46" r="8.5" fill="#b45309" stroke="#1e293b" stroke-width="2.4"/>
+        <circle cx="65" cy="42" r="7" fill="#78350f" stroke="#1e293b" stroke-width="2.4"/>
+        <path d="M70 36 L82 22 M72 40 L86 36" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`,
+      stone: `<svg viewBox="0 0 96 84" aria-label="கல்">
+        <polygon points="18,64 30,30 64,26 80,60" fill="#64748b" stroke="#1e293b" stroke-width="2.6"/>
+        <line x1="34" y1="42" x2="58" y2="50" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+      shirt: `<svg viewBox="0 0 96 84" aria-label="சட்டை">
+        <path d="M30 18 L66 18 L84 34 L72 46 L66 38 L66 72 L30 72 L30 38 L24 46 L12 34 Z" fill="#60a5fa" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="48" y1="18" x2="48" y2="72" stroke="#1e3a8a" stroke-width="2.2"/>
+      </svg>`,
+      coconut: `<svg viewBox="0 0 96 84" aria-label="தேங்காய்">
+        <circle cx="48" cy="46" r="25" fill="#16a34a" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="42" cy="39" r="3" fill="#14532d"/>
+        <circle cx="53" cy="39" r="3" fill="#14532d"/>
+        <circle cx="47.5" cy="47" r="3" fill="#14532d"/>
+      </svg>`
+    };
+
+    const BASE_ITEMS = [
+      { id: "m1", prefix: "மீ", suffix: "", answer: "ன்", options: ["ன்", "ள்", "ம்"], key: "fish", speak: "மீன்" },
+      { id: "m2", prefix: "ந", suffix: "டு", answer: "ண்", options: ["ண்", "ம்", "ர்"], key: "crab", speak: "நண்டு" },
+      { id: "m3", prefix: "எ", suffix: "பு", answer: "றும்", options: ["றும்", "லம்", "ன்"], key: "ant", speak: "எறும்பு" },
+      { id: "m4", prefix: "க", suffix: "", answer: "ல்", options: ["ல்", "வ்", "ண்"], key: "stone", speak: "கல்" },
+      { id: "m5", prefix: "சட்", suffix: "ை", answer: "டை", options: ["டை", "ள்", "ன்"], key: "shirt", speak: "சட்டை" },
+      { id: "m6", prefix: "தே", suffix: "காய்", answer: "ங்", options: ["ங்", "ம்", "ல்"], key: "coconut", speak: "தேங்காய்" }
+    ];
+
+    let currentItems = [];
+    let picks = {};
+    let session = null;
+    let remainingSec = TIME_LIMIT_SEC;
+    let elapsedSec = 0;
+    let trialScores = [];
+    let timerId = null;
+    let submitted = false;
+    let isTransitioning = false;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderArt(key, label) {
+      if (PHOTO_MAP[key]) return `<div class="art-frame"><img src="${PHOTO_MAP[key]}" alt="${label}" /></div>`;
+      return `<div class="art-frame">${LINE_ART[key] || ""}</div>`;
+    }
+
+    function resetTrialBoard() {
+      picks = {};
+      currentItems = shuffle(BASE_ITEMS).map(it => ({ ...it, options: shuffle(it.options) }));
+      renderItems();
+    }
+
+    function loadSession() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        if (!s || Date.now() > s.expiresAt) return null;
+        return s;
+      } catch { return null; }
+    }
+
+    function playWrongSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "sawtooth"; osc.frequency.value = 200;
+        osc.connect(ctx.destination); osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 260);
+      } catch {}
+    }
+
+    function speakText(txt) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = "ta-IN";
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderItems() {
+      const grid = document.getElementById("itemsGrid");
+      grid.innerHTML = currentItems.map((it, idx) => {
+        const chosen = picks[idx] || "";
+        return `
+          <div class="item" id="item_${idx}">
+            <div class="item-top">
+              ${renderArt(it.key, it.speak)}
+              <button type="button" onclick="speakText('${it.speak}')">🔉</button>
+            </div>
+            <div class="word-box">${it.prefix}<span class="blank" id="blank_${idx}">${chosen || "___"}</span>${it.suffix}</div>
+            <div class="choices">
+              ${it.options.map(op => `
+                <button type="button" class="choice ${chosen === op ? "picked" : ""}" onclick="pickChoice(${idx}, '${op}')">${op}</button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickChoice(idx, op) {
+      if (submitted || isTransitioning) return;
+      picks[idx] = op;
+      speakText(op);
+      const card = document.getElementById(`item_${idx}`);
+      card.classList.remove("correct", "wrong");
+      document.getElementById(`blank_${idx}`).textContent = op;
+      card.querySelectorAll(".choice").forEach(btn => {
+        btn.classList.toggle("picked", btn.textContent === op);
+      });
+    }
+
+    function updateTrialPills() {
+      [0, 1, 2].forEach(i => {
+        const pill = document.getElementById(`t${i + 1}Pill`);
+        if (trialScores[i] !== undefined) {
+          pill.textContent = `முயற்சி ${i + 1}: ${trialScores[i]}%`;
+          pill.className = "pill ok";
+        } else {
+          pill.textContent = `முயற்சி ${i + 1}: --`;
+          pill.className = "pill";
+        }
+      });
+      const ready = trialScores.length >= 3 && trialScores.slice(0, 3).every(s => s === 100);
+      document.getElementById("btnSubmitFinal").disabled = !ready || submitted;
+      document.getElementById("btnCheckTrial").disabled = ready || submitted || isTransitioning;
+    }
+
+    function checkTrial() {
+      if (submitted || isTransitioning || trialScores.length >= 3) return;
+      let correct = 0;
+      let hasWrong = false;
+      currentItems.forEach((it, idx) => {
+        const card = document.getElementById(`item_${idx}`);
+        card.classList.remove("correct", "wrong");
+        if (picks[idx] === it.answer) {
+          correct++;
+          card.classList.add("correct");
+        } else {
+          hasWrong = true;
+          card.classList.add("wrong");
+        }
+      });
+      const score = Math.round((correct / currentItems.length) * 100);
+      const msg = document.getElementById("statusMsg");
+      if (score !== 100 || hasWrong) {
+        playWrongSound();
+        msg.className = "msg err";
+        msg.textContent = `தற்போதைய மதிப்பெண்: ${score}%. 100% அவசியம்.`;
+        return;
+      }
+      trialScores.push(100);
+      updateTrialPills();
+      if (trialScores.length < 3) {
+        isTransitioning = true;
+        updateTrialPills();
+        msg.className = "msg ok";
+        msg.textContent = `முயற்சி ${trialScores.length}: 100%! அடுத்த முயற்சிக்காக வினாக்கள் மீட்டமைக்கப்படுகின்றன...`;
+        setTimeout(() => {
+          resetTrialBoard();
+          isTransitioning = false;
+          updateTrialPills();
+          msg.textContent = `முயற்சி ${trialScores.length + 1} தொடங்கியது!`;
+        }, 1200);
+      } else {
+        msg.className = "msg ok";
+        msg.textContent = "சிறப்பு! 3 முயற்சிகளிலும் 100%. இப்போது 'இறுதிச் சமர்ப்பிப்பு' அழுத்தவும்.";
+      }
+    }
+
+    async function submitFinal() {
+      if (!session || submitted) return;
+      const btn = document.getElementById("btnSubmitFinal");
+      const msg = document.getElementById("statusMsg");
+      btn.disabled = true;
+      msg.className = "msg";
+      msg.textContent = "Google Sheets-இல் சேமிக்கப்படுகிறது...";
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "submitGame",
+            email: session.email,
+            studentName: session.studentName,
+            gameId: GAME_ID,
+            fileName: FILE_NAME,
+            trialScores: trialScores.slice(0, 3),
+            totalTimeSec: elapsedSec,
+            details: { picks }
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) { msg.className = "msg err"; msg.textContent = data.error; btn.disabled = false; return; }
+        submitted = true;
+        clearInterval(timerId);
+        msg.className = "msg ok";
+        msg.textContent = `${data.message} (ID: ${data.submissionId})`;
+      } catch (err) {
+        msg.className = "msg err"; msg.textContent = "சமர்ப்பிப்பு பிழை: " + err; btn.disabled = false;
+      }
+    }
+
+    async function init() {
+      session = loadSession();
+      if (!session) { alert("முதலில் முகப்புப் பக்கத்தில் Gmail OTP உள்நுழைவை முடிக்கவும்."); location.href = "index.html"; return; }
+      document.getElementById("userPill").textContent = `மாணவர்: ${session.studentName}`;
+      resetTrialBoard();
+      try {
+        const res = await fetch(`${GAS_URL}?action=checkStatus&email=${encodeURIComponent(session.email)}&gameId=${encodeURIComponent(GAME_ID)}`);
+        const data = await res.json();
+        if (data.ok && data.submittedToday) {
+          document.getElementById("btnCheckTrial").disabled = true;
+          const msg = document.getElementById("statusMsg");
+          msg.className = "msg err";
+          msg.textContent = "இன்றைய சமர்ப்பிப்பு வரம்பு முடிந்தது (1/நாள்).";
+          return;
+        }
+      } catch {}
+      timerId = setInterval(() => {
+        remainingSec--; elapsedSec++;
+        const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+        const s = String(remainingSec % 60).padStart(2, "0");
+        document.getElementById("timerPill").textContent = `நேரம்: ${m}:${s}`;
+        if (remainingSec <= 0) { clearInterval(timerId); document.getElementById("btnCheckTrial").disabled = true; }
+      }, 1000);
+    }
+
+    document.getElementById("btnCheckTrial").addEventListener("click", checkTrial);
+    document.getElementById("btnSubmitFinal").addEventListener("click", submitFinal);
+    document.getElementById("btnSpeakGuide").addEventListener("click", () => speakText("ஒவ்வொரு படத்திற்கும் உரிய எழுத்தைத் தேர்ந்தெடுக்கவும்."));
+    document.getElementById("btnFullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    init();
+  </script>
+</body>
+</html>

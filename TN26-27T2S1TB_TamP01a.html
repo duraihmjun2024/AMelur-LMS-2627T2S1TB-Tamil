@@ -49,7 +49,12 @@
     }
     .pill.timer { border-color: var(--warn); color: #fde68a; }
     .pill.ok { border-color: var(--ok); color: #86efac; }
-    button {
+    button, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -60,17 +65,18 @@
       cursor: pointer;
       min-height: 44px;
     }
-    button:hover { border-color: var(--accent); }
-    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button:hover, a.btn:hover { border-color: var(--accent); }
+    button.primary, a.btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
     button.success { background: #15803d; border-color: #22c55e; color: #fff; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
     }
+    .media-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
     .poem {
       white-space: pre-line;
       line-height: 1.85;
@@ -79,25 +85,30 @@
       border-left: 4px solid var(--accent);
       padding: 14px 18px;
       border-radius: 10px;
-      margin: 12px 0;
+      margin: 14px 0;
     }
     .q-block {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
     }
-    .q-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 12px; }
-    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .q-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .q-title { font-size: 1.08rem; font-weight: 700; margin: 0; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .opt {
-      text-align: left;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
       padding: 14px;
       border-radius: 12px;
       background: var(--panel);
       border: 2px solid var(--border);
-      font-size: 1rem;
+      font-size: 1.02rem;
+      min-height: 112px;
     }
+    .opt svg { width: 54px; height: 54px; }
     .opt.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
     .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.16); }
     .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.16); }
@@ -105,18 +116,18 @@
     .msg { margin-top: 12px; font-weight: 600; font-size: 0.98rem; }
     .msg.ok { color: #86efac; }
     .msg.err { color: #fca5a5; }
+    .note { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="hud">
-      <a href="index.html" style="text-decoration:none;"><button>← முகப்பு</button></a>
+      <a class="btn" href="index.html">← முகப்பு</a>
       <span class="pill ok">TN26-27T2S1TB_TamP01a</span>
       <span class="pill timer" id="timerPill">நேரம்: 30:00</span>
       <span class="pill" id="userPill">மாணவர்: --</span>
     </div>
     <div class="hud">
-      <button id="btnSpeak">🔊 பாடலைக் கேள்</button>
       <button id="btnFullscreen">[ ] முழுத்திரை</button>
     </div>
   </header>
@@ -124,7 +135,16 @@
   <main class="wrap">
     <section class="card">
       <h2 style="margin:0 0 6px;color:var(--accent);">அலகு 1 — 1. ஐ... மகிழ்ச்சி! (பக்கம் 1)</h2>
-      <p style="margin:0;color:var(--muted);">பாடலைக் கேட்டு / படித்துக் கீழ்க்காணும் கேள்விகளுக்கு 3 முயற்சிகளிலும் 100% மதிப்பெண் பெற்று சமர்ப்பிக்கவும்.</p>
+      <p style="margin:0;color:var(--muted);">படங்களையும் ஒலிகளையும் கேட்டு, 3 முயற்சிகளிலும் 100% மதிப்பெண் பெற்று சமர்ப்பிக்கவும்.</p>
+
+      <div class="media-row">
+        <a class="btn primary" id="videoLink" href="https://manarkeni.tnschools.gov.in/manarkeni/JZ7FD" target="_blank" rel="noopener noreferrer">🎬 காணொலி (Manarkeni)</a>
+        <button id="btnDriveAudio" disabled>🎧 Drive ஒலி (பின்னர் சேர்க்க)</button>
+        <button id="btnSpeak">🔊 பாடலைக் கேள்! (TTS)</button>
+      </div>
+      <audio id="driveAudioPlayer" preload="none"></audio>
+      <div class="note" id="audioNote">Drive ஒலி இணைப்பு இன்னும் சேர்க்கப்படவில்லை; தற்காலிகமாக TTS பாடலைக் கேட்கலாம்.</div>
+
       <div class="poem">குவாக்... குவாக்... வாத்து
 குறும்புக்கார வாத்து
 குளத்துக்குள்ள நீந்திக்கிட்டு - குறுக்க நெடுக்கப் போகுதாம்!
@@ -155,35 +175,68 @@
 
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbwiUz6O12O59wtkGZVblZAvBt3qqwGPwvmT-5C-g78o0WOFRrEo64rxUo-Zb00JPobU/exec";
+    const VIDEO_URL = "https://manarkeni.tnschools.gov.in/manarkeni/JZ7FD";
+    const DRIVE_AUDIO_URL = ""; // Paste direct Google Drive audio link later if available
     const GAME_ID = "P01a";
     const FILE_NAME = "TN26-27T2S1TB_TamP01a.html";
     const SESSION_KEY = "TN26_T2_S1_TAM_SESSION";
     const TIME_LIMIT_SEC = 30 * 60;
 
+    const ICONS = {
+      duck: `<svg viewBox="0 0 64 64"><circle cx="34" cy="38" r="16" fill="#facc15"/><circle cx="44" cy="22" r="10" fill="#fde047"/><polygon points="53,22 63,25 53,29" fill="#f97316"/><circle cx="47" cy="19" r="2" fill="#0f172a"/></svg>`,
+      dog: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="18" ry="14" fill="#d97706"/><ellipse cx="18" cy="26" rx="6" ry="11" fill="#92400e"/><ellipse cx="46" cy="26" rx="6" ry="11" fill="#92400e"/><circle cx="26" cy="32" r="2.2" fill="#0f172a"/><circle cx="38" cy="32" r="2.2" fill="#0f172a"/><ellipse cx="32" cy="40" rx="5" ry="3.5" fill="#451a03"/></svg>`,
+      frog: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="38" rx="20" ry="14" fill="#22c55e"/><circle cx="22" cy="21" r="7" fill="#4ade80"/><circle cx="42" cy="21" r="7" fill="#4ade80"/><circle cx="22" cy="21" r="3" fill="#0f172a"/><circle cx="42" cy="21" r="3" fill="#0f172a"/></svg>`,
+      fish: `<svg viewBox="0 0 64 64"><ellipse cx="30" cy="32" rx="18" ry="11" fill="#38bdf8"/><polygon points="48,32 61,22 61,42" fill="#0284c7"/><circle cx="20" cy="30" r="2.5" fill="#0f172a"/></svg>`
+    };
+
     const QUESTIONS = [
       {
         id: "q1",
-        q: "1. குளத்துக்குள்ள நீந்திக்கிட்டு குறுக்க நெடுக்கப் போவது எது?",
-        opts: ["வாத்து", "நாய்க்குட்டி", "தவளை", "மீன்"],
+        q: "1. குளத்தில் நீந்தும் வாத்து எது?",
+        sound: "quack",
+        opts: [
+          { label: "வாத்து", icon: "duck" },
+          { label: "நாய்க்குட்டி", icon: "dog" },
+          { label: "தவளை", icon: "frog" },
+          { label: "மீன்", icon: "fish" }
+        ],
         ans: 0
       },
       {
         id: "q2",
-        q: "2. 'லொள்... லொள்...' என்று குரைத்து வாலை ஆட்டுவது எது?",
-        opts: ["தவளை", "நாய்க்குட்டி", "வாத்து", "கிளி"],
+        q: "2. 'லொள்... லொள்...' ஒலி எழுப்பும் குட்டி எது?",
+        sound: "bark",
+        opts: [
+          { label: "தவளை", icon: "frog" },
+          { label: "நாய்க்குட்டி", icon: "dog" },
+          { label: "வாத்து", icon: "duck" },
+          { label: "மீன்", icon: "fish" }
+        ],
         ans: 1
       },
       {
         id: "q3",
-        q: "3. தண்ணிக்குள்ள இருந்துகிட்டு தட்டித் தாளம் போடுவது எது?",
-        opts: ["காகம்", "ஆடு", "தவளை", "பசு"],
+        q: "3. 'க்ர்ரக்... க்ர்ரக்...' எனத் தாளம் போடுவது எது?",
+        sound: "croak",
+        opts: [
+          { label: "நாய்க்குட்டி", icon: "dog" },
+          { label: "மீன்", icon: "fish" },
+          { label: "தவளை", icon: "frog" },
+          { label: "வாத்து", icon: "duck" }
+        ],
         ans: 2
       },
       {
         id: "q4",
-        q: "4. வாத்தின் ஒலி எது?",
-        opts: ["க்ர்ரக்... க்ர்ரக்...", "லொள்... லொள்...", "குவாக்... குவாக்...", "மியாவ்..."],
-        ans: 2
+        q: "4. குளத்தில் நீந்தும்போது கேட்கும் நீர் ஒலி எது?",
+        sound: "splash",
+        opts: [
+          { label: "தண்ணீர் சலசலப்பு", icon: "fish" },
+          { label: "வாத்து", icon: "duck" },
+          { label: "நாய்க்குட்டி", icon: "dog" },
+          { label: "தவளை", icon: "frog" }
+        ],
+        ans: 0
       }
     ];
 
@@ -194,6 +247,54 @@
     let selected = {};
     let timerId = null;
     let submitted = false;
+
+    function playSoundEffect(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+
+        if (type === "quack") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.18);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === "bark") {
+          osc.type = "square";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(310, now + 0.08);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+          osc.start(now); osc.stop(now + 0.2);
+        } else if (type === "croak") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.linearRampToValueAtTime(190, now + 0.22);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+          osc.start(now); osc.stop(now + 0.28);
+        } else if (type === "splash") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(680, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.25);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+          osc.start(now); osc.stop(now + 0.3);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(200, now);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+          osc.start(now); osc.stop(now + 0.28);
+        }
+        setTimeout(() => ctx.close(), 350);
+      } catch {}
+    }
 
     function loadSession() {
       try {
@@ -207,10 +308,16 @@
       const area = document.getElementById("quizArea");
       area.innerHTML = QUESTIONS.map((item, idx) => `
         <div class="q-block" id="block_${idx}">
-          <p class="q-title">${item.q}</p>
+          <div class="q-head">
+            <p class="q-title">${item.q}</p>
+            <button type="button" onclick="playSoundEffect('${item.sound}')">🔉 ஒலி கேள்</button>
+          </div>
           <div class="opts">
             ${item.opts.map((opt, oIdx) => `
-              <button type="button" class="opt" id="opt_${idx}_${oIdx}" onclick="pickOpt(${idx}, ${oIdx})">${opt}</button>
+              <button type="button" class="opt" id="opt_${idx}_${oIdx}" onclick="pickOpt(${idx}, ${oIdx})">
+                ${ICONS[opt.icon] || ""}
+                <span>${opt.label}</span>
+              </button>
             `).join("")}
           </div>
         </div>
@@ -220,6 +327,7 @@
     function pickOpt(qIdx, oIdx) {
       if (submitted) return;
       selected[qIdx] = oIdx;
+      playSoundEffect(QUESTIONS[qIdx].opts[oIdx].icon === "duck" ? "quack" : QUESTIONS[qIdx].opts[oIdx].icon === "dog" ? "bark" : QUESTIONS[qIdx].opts[oIdx].icon === "frog" ? "croak" : "splash");
       QUESTIONS[qIdx].opts.forEach((_, i) => {
         const el = document.getElementById(`opt_${qIdx}_${i}`);
         el.classList.remove("selected", "correct", "wrong");
@@ -239,18 +347,6 @@
       document.getElementById("btnSubmitFinal").disabled = !ready || submitted;
     }
 
-    function playWrongSound() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        osc.type = "sawtooth";
-        osc.frequency.value = 210;
-        osc.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 260);
-      } catch {}
-    }
-
     function checkTrial() {
       if (submitted || trialScores.length >= 3) return;
       let correctCount = 0;
@@ -259,8 +355,7 @@
       QUESTIONS.forEach((item, idx) => {
         const chosen = selected[idx];
         item.opts.forEach((_, oIdx) => {
-          const el = document.getElementById(`opt_${idx}_${oIdx}`);
-          el.classList.remove("correct", "wrong");
+          document.getElementById(`opt_${idx}_${oIdx}`).classList.remove("correct", "wrong");
         });
         if (chosen === item.ans) {
           correctCount++;
@@ -278,7 +373,7 @@
       updateTrialPills();
 
       const msg = document.getElementById("statusMsg");
-      if (hasWrong) playWrongSound();
+      if (hasWrong) playSoundEffect("wrong");
 
       if (score === 100 && trialScores.length < 3) {
         msg.className = "msg ok";
@@ -317,7 +412,7 @@
             fileName: FILE_NAME,
             trialScores: trialScores.slice(0, 3),
             totalTimeSec: elapsedSec,
-            details: { selected }
+            details: { selected, videoUrl: VIDEO_URL }
           })
         });
         const data = await res.json();
@@ -338,7 +433,27 @@
       }
     }
 
+    function setupAudio() {
+      const btnDrive = document.getElementById("btnDriveAudio");
+      const player = document.getElementById("driveAudioPlayer");
+      const note = document.getElementById("audioNote");
+      if (DRIVE_AUDIO_URL) {
+        player.src = DRIVE_AUDIO_URL;
+        btnDrive.disabled = false;
+        btnDrive.textContent = "🎧 Drive ஒலியைக் கேள்";
+        btnDrive.addEventListener("click", () => {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          player.currentTime = 0;
+          player.play().catch(() => {});
+        });
+        note.textContent = "Google Drive ஒலி இணைக்கப்பட்டுள்ளது.";
+      }
+    }
+
     async function init() {
+      document.getElementById("videoLink").href = VIDEO_URL;
+      setupAudio();
+
       session = loadSession();
       if (!session) {
         alert("முதலில் முகப்புப் பக்கத்தில் Gmail OTP உள்நுழைவை முடிக்கவும்.");
@@ -347,7 +462,6 @@
       }
       document.getElementById("userPill").textContent = `மாணவர்: ${session.studentName}`;
 
-      // Check daily 1-submission limit before starting
       try {
         const res = await fetch(`${GAS_URL}?action=checkStatus&email=${encodeURIComponent(session.email)}&gameId=${encodeURIComponent(GAME_ID)}`);
         const data = await res.json();
@@ -383,6 +497,8 @@
     document.getElementById("btnSubmitFinal").addEventListener("click", submitFinal);
     document.getElementById("btnSpeak").addEventListener("click", () => {
       if (!("speechSynthesis" in window)) return;
+      const player = document.getElementById("driveAudioPlayer");
+      player.pause();
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance("குவாக் குவாக் வாத்து. லொள் லொள் நாய்க்குட்டி. க்ர்ரக் க்ர்ரக் தவளை.");
       u.lang = "ta-IN";
